@@ -118,8 +118,16 @@ function renderWeek() {
   }
   const on = $('focus-enabled').checked;
   const hours = weeklyHours(blocks);
+  let next = '';
+  if (on && rules.length) {
+    const { quiet, inMinutes } = window.FocusPreview.nextChange(blocks, new Date());
+    if (inMinutes !== null) {
+      const at = new Date(Date.now() + inMinutes * 60000).toLocaleTimeString([], { weekday: inMinutes >= 1440 ? 'short' : undefined, hour: '2-digit', minute: '2-digit' });
+      next = quiet ? ` Quiet now, until ${at}.` : ` Next quiet time starts ${at}.`;
+    }
+  }
   $('week-caption').textContent = rules.length
-    ? `${hours} quiet hours a week${on ? '' : ' (schedule is off)'}.`
+    ? `${hours} quiet hours a week${on ? '' : ' (schedule is off)'}.${next}`
     : 'Add a time range or a preset to see your quiet hours.';
   grid.classList.toggle('off', !on);
 }
