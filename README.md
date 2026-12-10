@@ -22,7 +22,7 @@ Thrum runs Facebook's own web client (`facebook.com/messages`) in a dedicated wi
 **Staying in touch, on your terms**
 - Native notifications and an unread count on the menu bar/tray icon, the dock (macOS) and the taskbar (Windows).
 - Keeps running in the background when you close the window; optional *Open at login*.
-- Pause notifications for an hour, until tomorrow morning, until you resume, or on a weekly focus schedule.
+- Pause notifications for an hour, until tomorrow morning, until you resume, or on a weekly focus schedule. Presets (workdays, nights, weekends) fill it in with one click, and a week timeline shows the quiet hours before you save.
 - Global shortcut to show or hide Thrum: `⌃⌥M` on macOS, `Ctrl+Alt+Shift+M` on Windows and Linux.
 
 **Privacy**

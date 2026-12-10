@@ -75,12 +75,52 @@ function renderRules() {
     const end = row.querySelector('.end');
     start.value = rule.start;
     end.value = rule.end;
-    start.addEventListener('change', () => { rule.start = start.value; markDirty(); });
-    end.addEventListener('change', () => { rule.end = end.value; markDirty(); });
+    start.addEventListener('change', () => { rule.start = start.value; markDirty(); renderWeek(); });
+    end.addEventListener('change', () => { rule.end = end.value; markDirty(); renderWeek(); });
     row.querySelector('.remove-rule').addEventListener('click', () => { rules.splice(index, 1); markDirty(); renderRules(); });
     list.appendChild(row);
   });
   $('add-rule').disabled = rules.length >= state.maxRules;
+  for (const b of document.querySelectorAll('[data-preset]')) b.disabled = rules.length >= state.maxRules;
+  renderWeek();
+}
+
+// Weekly timeline: one row per day, shaded where notifications pause.
+function renderWeek() {
+  const { weekBlocks, weeklyHours } = window.FocusPreview;
+  const blocks = weekBlocks(rules);
+  const grid = $('week-grid');
+  grid.replaceChildren();
+  for (const [d, label] of DAYS) {
+    const name = document.createElement('span');
+    name.className = 'week-day';
+    name.textContent = label;
+    const bar = document.createElement('div');
+    bar.className = 'week-bar';
+    for (const [a, b] of blocks[d]) {
+      const span = document.createElement('i');
+      span.style.left = `${(a / 1440) * 100}%`;
+      span.style.width = `${((b - a) / 1440) * 100}%`;
+      bar.appendChild(span);
+    }
+    grid.append(name, bar);
+  }
+  const on = $('focus-enabled').checked;
+  const hours = weeklyHours(blocks);
+  $('week-caption').textContent = rules.length
+    ? `${hours} quiet hours a week${on ? '' : ' (schedule is off)'}.`
+    : 'Add a time range or a preset to see your quiet hours.';
+  grid.classList.toggle('off', !on);
+}
+
+for (const b of document.querySelectorAll('[data-preset]')) {
+  b.addEventListener('click', () => {
+    const preset = window.FocusPreview.PRESETS[b.dataset.preset];
+    for (const r of preset.rules) if (rules.length < state.maxRules) rules.push(JSON.parse(JSON.stringify(r)));
+    if (!$('focus-enabled').checked) $('focus-enabled').checked = true;
+    markDirty();
+    renderRules();
+  });
 }
 
 function markDirty() {
@@ -93,7 +133,7 @@ $('add-rule').addEventListener('click', () => {
   markDirty();
   renderRules();
 });
-$('focus-enabled').addEventListener('change', markDirty);
+$('focus-enabled').addEventListener('change', () => { markDirty(); renderWeek(); });
 
 $('save-focus').addEventListener('click', async () => {
   for (const r of rules) {
