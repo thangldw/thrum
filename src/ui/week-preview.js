@@ -48,7 +48,19 @@
   // Total paused hours in a week, rounded to the nearest half hour.
   const weeklyHours = (blocks) => Math.round(blocks.flat().reduce((t, [a, b]) => t + b - a, 0) / 30) / 2;
 
-  const api = { PRESETS, weekBlocks, weeklyHours };
+  // Whether `now` is inside a quiet span, and when that next flips (minutes from now), scanning up to a week.
+  function nextChange(blocks, now) {
+    const quietAt = (day, m) => blocks[day].some(([a, b]) => m >= a && m < b);
+    const d0 = now.getDay(), m0 = now.getHours() * 60 + now.getMinutes();
+    const quiet = quietAt(d0, m0);
+    for (let step = 1; step <= 7 * 1440; step++) {
+      const t = m0 + step, day = (d0 + Math.floor(t / 1440)) % 7;
+      if (quietAt(day, t % 1440) !== quiet) return { quiet, inMinutes: step };
+    }
+    return { quiet, inMinutes: null };
+  }
+
+  const api = { PRESETS, weekBlocks, weeklyHours, nextChange };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.FocusPreview = api;
 })(typeof window !== 'undefined' ? window : globalThis);

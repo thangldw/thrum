@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0
+
+- Settings: under the week preview, Thrum now says whether you are in a quiet time right now and when that changes ("Quiet now, until 07:00" / "Next quiet time starts 22:00"), based on the ranges you are editing.
+
 ## 0.5.1
 
 - Settings: each account gets a round avatar with its initial in a colour derived from the account, so accounts are easier to tell apart; it follows the name as you type.

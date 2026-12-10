@@ -267,7 +267,7 @@ test('settings: v0.2 single lastChat migrates to the default account', () => {
 
 // ---- focus schedule preview (settings page)
 
-const { weekBlocks, weeklyHours, PRESETS } = require('../src/ui/week-preview');
+const { weekBlocks, weeklyHours, PRESETS, nextChange } = require('../src/ui/week-preview');
 
 test('week preview: overnight ranges spill into the next day and merge', () => {
   const b = weekBlocks([{ days: [5], start: '22:00', end: '07:00' }, { days: [6], start: '06:00', end: '09:00' }]);
@@ -281,4 +281,12 @@ test('week preview: presets are valid focus rules', () => {
   for (const p of Object.values(PRESETS)) assert.ok(normalizeRules(p.rules), p.label);
   assert.strictEqual(weeklyHours(weekBlocks(PRESETS.workday.rules)), 45);
   assert.strictEqual(weeklyHours(weekBlocks(PRESETS.nights.rules)), 63);
+});
+
+test('week preview: next change finds the end of the current quiet span', () => {
+  const b = weekBlocks(PRESETS.nights.rules);
+  const at = (d, h, m) => new Date(2026, 11, 6 + d, h, m); // Dec 6 2026 is a Sunday
+  assert.deepStrictEqual(nextChange(b, at(1, 23, 0)), { quiet: true, inMinutes: 480 });
+  assert.deepStrictEqual(nextChange(b, at(1, 12, 0)), { quiet: false, inMinutes: 600 });
+  assert.deepStrictEqual(nextChange(weekBlocks([]), at(1, 12, 0)), { quiet: false, inMinutes: null });
 });
