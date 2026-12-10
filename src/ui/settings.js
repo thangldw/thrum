@@ -14,6 +14,13 @@ if (!/Mac/.test(navigator.platform)) $('switch-key').textContent = 'Ctrl+1';
 
 // ---- accounts
 
+// Stable colour per account id, so the same account keeps its avatar colour.
+function hue(id) {
+  let h = 0;
+  for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) % 360;
+  return h;
+}
+
 function renderAccounts() {
   const list = $('account-list');
   const editing = document.activeElement && document.activeElement.classList.contains('name') ? document.activeElement.dataset.id : null;
@@ -23,6 +30,10 @@ function renderAccounts() {
     row.classList.toggle('active', acc.active);
     const input = row.querySelector('.name');
     input.value = acc.name;
+    const avatar = row.querySelector('.avatar');
+    avatar.textContent = (acc.name.trim()[0] || '?').toUpperCase();
+    avatar.style.setProperty('--hue', String(hue(acc.id)));
+    input.addEventListener('input', () => { avatar.textContent = (input.value.trim()[0] || '?').toUpperCase(); });
     input.dataset.id = acc.id;
     const badge = row.querySelector('.badge');
     badge.hidden = !acc.unread;
