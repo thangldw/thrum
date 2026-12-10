@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1
+
+- Settings: each account gets a round avatar with its initial in a colour derived from the account, so accounts are easier to tell apart; it follows the name as you type.
+
 ## 0.5.0
 
 - **Focus schedule presets:** one click adds *Workdays 9–18*, *Every night 22–07* or *Weekends* as time ranges (still editable before you save), and turns the schedule on.
