@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+
+- **Focus schedule presets:** one click adds *Workdays 9–18*, *Every night 22–07* or *Weekends* as time ranges (still editable before you save), and turns the schedule on.
+- **Week preview:** Settings draws a Mon–Sun timeline of the quiet hours, including overnight ranges spilling into the next morning, with the total quiet hours per week. It updates as you edit and dims while the schedule is off.
+
 ## 0.4.1
 
 Security hardening, from a review of the app and its release process.

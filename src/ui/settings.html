@@ -22,7 +22,17 @@
       <h1 id="focus-title">Focus schedule</h1>
       <p class="muted">Pause notifications automatically at set times. Unread counts keep updating. During a focus period, <em>Resume notifications</em> turns them back on until it ends.</p>
       <label class="switch"><input id="focus-enabled" type="checkbox"> Pause notifications on a schedule</label>
+      <div class="presets" role="group" aria-label="Quick presets">
+        <span class="muted">Quick add:</span>
+        <button type="button" class="chip" data-preset="workday">Workdays 9–18</button>
+        <button type="button" class="chip" data-preset="nights">Every night 22–07</button>
+        <button type="button" class="chip" data-preset="weekend">Weekends</button>
+      </div>
       <ul id="rule-list" class="list"></ul>
+      <figure class="week" aria-labelledby="week-caption">
+        <div id="week-grid" class="week-grid"></div>
+        <figcaption id="week-caption" class="muted">Preview: shaded hours are quiet.</figcaption>
+      </figure>
       <div class="row">
         <button id="add-rule" type="button" class="secondary">Add time range</button>
         <button id="save-focus" type="button" class="primary">Save schedule</button>
@@ -48,6 +58,7 @@
       </div>
     </li>
   </template>
+  <script src="week-preview.js"></script>
   <script src="settings.js"></script>
 </body>
 </html>
