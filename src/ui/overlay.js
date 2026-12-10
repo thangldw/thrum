@@ -20,8 +20,26 @@ function render(state) {
     const first = document.querySelector(`section[data-mode="${mode}"] input, section[data-mode="${mode}"] button`);
     if (first) first.focus();
   }
-  if (mode === 'lock') $('touchid').hidden = !state.touchId;
+  if (mode === 'lock') {
+    $('touchid').hidden = !state.touchId;
+    $('greeting').textContent = greeting(new Date().getHours());
+  }
   if (mode === 'offline') $('offline-status').textContent = state.status || 'Retrying…';
+}
+
+// A friendly line on the lock screen that follows the local time of day.
+function greeting(hour) {
+  if (hour >= 5 && hour < 11) return '☀️ Good morning. Welcome back.';
+  if (hour >= 11 && hour < 17) return '🌤️ Good afternoon. Welcome back.';
+  if (hour >= 17 && hour < 22) return '🌇 Good evening. Welcome back.';
+  return '🌙 Up late? Welcome back.';
+}
+
+function shake() {
+  const card = $('card');
+  card.classList.remove('shake');
+  void card.offsetWidth; // restart the animation
+  card.classList.add('shake');
 }
 
 async function busy(button, fn) {
@@ -35,6 +53,7 @@ $('unlock-form').addEventListener('submit', async (e) => {
   const result = await busy(e.submitter || e.target.querySelector('button'), () => window.overlay.unlock(input.value));
   if (result && !result.ok) {
     $('unlock-error').textContent = result.error || 'Wrong password.';
+    shake();
     input.select();
   }
 });
@@ -47,6 +66,7 @@ $('setup-form').addEventListener('submit', async (e) => {
   const pw = $('setup-password').value;
   if (pw !== $('setup-confirm').value) {
     $('setup-error').textContent = "Passwords don't match.";
+    shake();
     return;
   }
   const result = await busy(e.submitter || e.target.querySelector('button[type=submit]'), () => window.overlay.setPassword(pw));
