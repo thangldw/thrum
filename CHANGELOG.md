@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.2
+
+- Lock screen: a time-of-day greeting under the title (☀️ morning, 🌤️ afternoon, 🌇 evening, 🌙 late night), and the card gives a short shake on a wrong password or mismatched new passwords (no shake under reduced motion).
+
 ## 0.6.1
 
 - Settings: Ctrl+S (⌘S on macOS) saves the focus schedule when there are unsaved changes, and the Save button gives a short pop with "Saved ✓".

@@ -115,6 +115,11 @@ button:disabled { opacity: 0.55; cursor: default; }
 
 @keyframes spin { to { transform: rotate(360deg); } }
 
-@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+/* Wrong password: a short side-to-side shake of the card. */
+.card.shake { animation: shake .42s cubic-bezier(.36, .07, .19, .97); }
+@keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+.greeting { margin: -6px 0 16px; }
+
+@media (prefers-reduced-motion: reduce) { .spinner, .card.shake { animation: none; } }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
