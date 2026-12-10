@@ -7,9 +7,9 @@
 cask "thrum" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.4.1"
-  sha256 arm:   "aa9b957715569e007ae70a1582aa458827e7032acb241090e8e7eb9a1093a393",
-         intel: "a551be1f6f4c6c42281aa7ae2ff96e59c6f60a3fe8375ab10669134de5d831c0"
+  version "0.5.1"
+  sha256 arm:   "4c2d96cf7ccd92f69f04ee3409848d458f718fa9b31683f211e9898503dcbefd",
+         intel: "30b307d5587fdfffe1ff19812ac113af01538808855c5c1888854421f07ca8c4"
 
   url "https://github.com/thangldw/thrum/releases/download/v#{version}/Thrum-#{version}-mac-#{arch}.zip"
   name "Thrum"
