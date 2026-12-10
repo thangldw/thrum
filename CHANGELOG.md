@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1
+
+- Settings: Ctrl+S (⌘S on macOS) saves the focus schedule when there are unsaved changes, and the Save button gives a short pop with "Saved ✓".
+
 ## 0.6.0
 
 - Settings: under the week preview, Thrum now says whether you are in a quiet time right now and when that changes ("Quiet now, until 07:00" / "Next quiet time starts 22:00"), based on the ranges you are editing.

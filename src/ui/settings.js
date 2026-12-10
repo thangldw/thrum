@@ -162,9 +162,19 @@ $('save-focus').addEventListener('click', async () => {
   const result = await api.setFocus($('focus-enabled').checked, rules);
   if (result && result.ok) {
     dirty = false;
-    $('focus-status').textContent = 'Saved.';
+    $('focus-status').textContent = 'Saved ✓';
+    const btn = $('save-focus');
+    btn.classList.remove('saved'); void btn.offsetWidth; btn.classList.add('saved');
   } else {
     $('focus-status').textContent = (result && result.error) || 'Could not save the schedule.';
+  }
+});
+
+// Ctrl+S / Cmd+S saves the schedule when there are unsaved changes.
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 's') {
+    e.preventDefault();
+    if (dirty) $('save-focus').click();
   }
 });
 
