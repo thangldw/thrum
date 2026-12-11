@@ -17,6 +17,7 @@ Thrum runs Facebook's own web client (`facebook.com/messages`) in a dedicated wi
 - Voice and video calls, with screen sharing (the native picker on macOS 15+, a source chooser elsewhere; system audio on Windows). Calls get the microphone and camera; anything else that asks for them, such as recording a voice clip, needs your OK first.
 - Photos open in the app's viewer; attachments download to a folder you choose.
 - Several accounts, each with its own login, all running at once. Switch with `Cmd/Ctrl + 1…9`, the *Accounts* menu or the tray.
+- `Cmd/Ctrl + Shift + L` locks the app at once when the app lock is on.
 - Reopens your last conversation on launch.
 
 **Staying in touch, on your terms**
@@ -119,9 +120,19 @@ Quit Thrum, then delete:
 - The app lock is a privacy screen, not encryption: someone who can use your computer account can get past it (see [PRIVACY.md](PRIVACY.md#about-the-app-lock)).
 - If Meta changes its web client, hiding the top bar or a navigation rule may need an update.
 
-## Contributing
+## Development
 
-Building from source, tests, the release process and how the code is organised are in [CONTRIBUTING.md](CONTRIBUTING.md). Changes per version are in [CHANGELOG.md](CHANGELOG.md). Report security issues privately as described in [SECURITY.md](SECURITY.md).
+Thrum is an Electron 45 app (plain JavaScript, no framework) packaged with electron-builder. It needs Node.js 22 or newer.
+
+```bash
+npm install
+npm start          # run from source
+npm test           # Node's built-in test runner over test/
+npm run app:mac    # macOS: just the .app in dist/
+npm run dist:mac   # or dist:win / dist:linux: installers in dist/
+```
+
+Build each platform on that platform. The code layout, what each test file enforces and the release process are in [CONTRIBUTING.md](CONTRIBUTING.md). Changes per version are in [CHANGELOG.md](CHANGELOG.md) (current release: v0.6.2). Report security issues privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
