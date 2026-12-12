@@ -67,7 +67,7 @@ irm https://raw.githubusercontent.com/thangldw/thrum/main/install.ps1 | iex
 
 **Linux** (x64): download the `.deb` from the [latest release](https://github.com/thangldw/thrum/releases/latest) and run `sudo apt install ./Thrum-<version>-linux-amd64.deb`, or use the AppImage on other distributions.
 
-Both scripts are short; read [install.sh](install.sh) and [install.ps1](install.ps1) first if you like.
+Both scripts are short; read [install.sh](install.sh) and [install.ps1](install.ps1) first if you like. To install a specific release, set `THRUM_VERSION` (for example `v0.6.2`) before running them; `THRUM_DIR` changes the install folder.
 
 ### Manual download
 
@@ -96,7 +96,7 @@ For calls, macOS asks for microphone and camera access the first time. Screen sh
 
 Use **Check for Updates…** (in the *Thrum* menu on macOS, the *File* menu elsewhere), or turn on *Settings → Check for updates automatically* to be told about new versions. **Update now** downloads the release for your system from GitHub, checks its checksum and installs it when Thrum restarts, keeping your logins and settings. Nothing is downloaded or installed until you click it.
 
-Homebrew installs update with `brew upgrade --cask thangldw/thrum/thrum`, and `.deb` installs with a newer `.deb`. Re-running the install command also works.
+The in-app update covers the macOS app, the Windows zip and `setup.exe` installs, and the Linux AppImage. Homebrew installs update with `brew upgrade --cask thangldw/thrum/thrum`, and `.deb` installs with a newer `.deb`. Re-running the install command also works.
 
 On macOS, an update can bring back the Keychain prompt for "Thrum Safe Storage" (choose **Always Allow**) and the microphone/camera prompts, because each build has a new ad-hoc signature.
 
@@ -106,7 +106,7 @@ Quit Thrum, then delete:
 
 - **macOS:** `~/Applications/Thrum.app` and `~/Library/Application Support/Thrum` (Homebrew: `brew uninstall --zap --cask thangldw/thrum/thrum`).
 - **Windows:** `%LOCALAPPDATA%\Programs\Thrum`, `%APPDATA%\Thrum` and the Start menu shortcut, or use *Apps & features* if you installed with `setup.exe`.
-- **Linux:** `sudo apt remove thrum` and `~/.config/Thrum`.
+- **Linux:** `sudo apt remove thrum` (or the AppImage file) and `~/.config/Thrum`.
 
 ## Known limitations
 
@@ -127,7 +127,7 @@ Thrum is an Electron 45 app (plain JavaScript, no framework) packaged with elect
 ```bash
 npm install
 npm start          # run from source
-npm test           # Node's built-in test runner over test/
+npm test           # Node's built-in test runner over test/ (needs the Electron binary: see CONTRIBUTING.md)
 npm run app:mac    # macOS: just the .app in dist/
 npm run dist:mac   # or dist:win / dist:linux: installers in dist/
 ```
