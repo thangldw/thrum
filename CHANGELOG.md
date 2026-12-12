@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Settings: *Export settings…* and *Import settings…* save and load your preferences and focus schedule as a JSON file. Logins, cookies, account names, the app-lock password and last conversations are never exported; imported files are validated and anything else is skipped.
+
 ## 0.6.2
 
 - Lock screen: a time-of-day greeting under the title (☀️ morning, 🌤️ afternoon, 🌇 evening, 🌙 late night), and the card gives a short shake on a wrong password or mismatched new passwords (no shake under reduced motion).
