@@ -1,139 +1,73 @@
 # Thrum
 
-A quiet desktop app for Facebook Messenger on macOS, Windows and Linux. Chat without opening Facebook in a browser, and without the feed.
+A quiet desktop app for Facebook Messenger on macOS, Windows and Linux: your chats in their own window, without the feed.
 
-Thrum runs Facebook's own web client (`facebook.com/messages`) in a dedicated window. There is no reverse-engineered protocol and no unofficial API: it behaves like Messenger in a browser tab, minus the rest of Facebook.
+Thrum loads Facebook's own web client (`facebook.com/messages`) in a dedicated, hardened Electron window. It uses no reverse-engineered protocol or unofficial API.
 
-| App lock | Settings: accounts and focus schedule |
+| App lock | Settings |
 |---|---|
-| <img src="docs/screenshots/app-lock.png" alt="Thrum's lock screen with a password field, an Unlock button and Use Touch ID" width="440"> | <img src="docs/screenshots/settings.png" alt="Thrum's settings window with two accounts and a weekday and a weekend focus schedule" width="300"> |
+| <img src="docs/screenshots/app-lock.png" alt="Thrum lock screen with password field and Touch ID button" width="440"> | <img src="docs/screenshots/settings.png" alt="Thrum settings with two accounts and focus schedules" width="300"> |
 
-> Thrum is an independent project, not affiliated with or endorsed by Meta. "Facebook" and "Messenger" are trademarks of Meta Platforms, Inc., used here only to describe what the app works with.
+> Independent project, not affiliated with or endorsed by Meta. "Facebook" and "Messenger" are trademarks of Meta Platforms, Inc.
 
 ## Features
 
-**Messaging**
-- Messages only: the News Feed, Watch, Reels and Marketplace bounce back to your inbox; profiles, posts and links open in your browser.
-- Voice and video calls, with screen sharing (the native picker on macOS 15+, a source chooser elsewhere; system audio on Windows). Calls get the microphone and camera; anything else that asks for them, such as recording a voice clip, needs your OK first.
-- Photos open in the app's viewer; attachments download to a folder you choose.
-- Several accounts, each with its own login, all running at once. Switch with `Cmd/Ctrl + 1…9`, the *Accounts* menu or the tray.
-- `Cmd/Ctrl + Shift + L` locks the app at once when the app lock is on.
-- Reopens your last conversation on launch.
+- **Messages only:** feed, Watch, Reels and Marketplace redirect to the inbox; other links open in your browser.
+- **Calls:** voice and video with screen sharing; other microphone or camera requests need your OK.
+- **Several accounts** running at once; switch with `Cmd/Ctrl + 1…9`, the Accounts menu or the tray.
+- **Notifications on your terms:** native notifications and unread badges, pause for an hour or until morning, or follow a weekly focus schedule.
+- **Privacy:** app lock with password or Touch ID (`Cmd/Ctrl + Shift + L` to lock now), blur when the window is in the background, and a private mode that writes nothing to disk. See [PRIVACY.md](PRIVACY.md).
+- **Upkeep:** runs in the tray, optional open at login, global show/hide shortcut (`⌃⌥M` on macOS, `Ctrl+Alt+Shift+M` elsewhere), checksum-verified self-update, reconnect and crash recovery.
+- **Settings export/import** as JSON, without logins, cookies or the lock password.
 
-**Staying in touch, on your terms**
-- Native notifications and an unread count on the menu bar/tray icon, the dock (macOS) and the taskbar (Windows).
-- Keeps running in the background when you close the window; optional *Open at login*.
-- Pause notifications for an hour, until tomorrow morning, until you resume, or on a weekly focus schedule. Presets (workdays, nights, weekends) fill it in with one click, and a week timeline shows the quiet hours before you save.
-- Global shortcut to show or hide Thrum: `⌃⌥M` on macOS, `Ctrl+Alt+Shift+M` on Windows and Linux.
-
-**Privacy**
-- App lock with a password (and Touch ID on macOS): on launch, when the computer locks or sleeps, or after a period of inactivity. It covers call windows too, and repeated wrong guesses are slowed down.
-- Privacy screen: blurs the window whenever it is not in front.
-- Private mode: nothing is written to disk; you are logged out when you quit.
-- Hardened build: Facebook's pages run sandboxed with no access to the app, nothing but Facebook ever renders in an app window, and the app refuses to start with debugging or traffic-interception switches. [PRIVACY.md](PRIVACY.md) has the details.
-
-**Maintenance-free**
-- Updates itself: *Check for Updates…*, then **Update now**. The download is checked against the release's SHA-256 checksums and swapped in on restart.
-- Reconnects after network drops and reloads after a crash or hang.
-
-Settings live in the **Settings** menu; accounts and the focus schedule are edited in the settings window (`Cmd/Ctrl + ,`).
-*Settings → Export settings…* saves your preferences and focus schedule to a JSON file, and *Import settings…* loads them on another computer or after a reinstall. The file never holds logins, cookies, account names, the app-lock password or conversations.
-
-## Privacy in one paragraph
-
-Thrum never sees, stores or sends your Facebook username or password: you sign in on Facebook's own page, which talks straight to Facebook. The app keeps only what a browser keeps to stay signed in (a session cookie, encrypted with your OS keychain) and sends nothing anywhere itself, apart from an update check that is off by default. [PRIVACY.md](PRIVACY.md) explains how this is enforced and how to verify it yourself.
+Thrum never sees your Facebook password: you sign in on Facebook's page. It keeps only the session cookie, encrypted with the OS keychain, and sends nothing itself apart from an update check that is off by default.
 
 ## Install
 
-The one-line installers download the latest release, verify its SHA-256 checksum and install it without the "unidentified developer" (macOS) or SmartScreen (Windows) warnings. No admin rights are needed.
-
-**macOS** (Apple Silicon and Intel), in Terminal. Installs to `~/Applications/Thrum.app`:
+**macOS** (Apple Silicon and Intel), installs to `~/Applications/Thrum.app`:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/thangldw/thrum/main/install.sh | bash
-```
-
-Or with Homebrew:
-
-```bash
+# or
 brew tap thangldw/thrum https://github.com/thangldw/thrum
 brew install --cask thangldw/thrum/thrum
 ```
 
-**Windows 10/11** (x64 and ARM), in PowerShell. Installs to `%LOCALAPPDATA%\Programs\Thrum` with a Start menu shortcut:
+**Windows 10/11** (x64 and ARM), installs to `%LOCALAPPDATA%\Programs\Thrum`:
 
 ```powershell
 irm https://raw.githubusercontent.com/thangldw/thrum/main/install.ps1 | iex
 ```
 
-**Linux** (x64): download the `.deb` from the [latest release](https://github.com/thangldw/thrum/releases/latest) and run `sudo apt install ./Thrum-<version>-linux-amd64.deb`, or use the AppImage on other distributions.
+**Linux** (x64): the `.deb` or AppImage from the [latest release](https://github.com/thangldw/thrum/releases/latest).
 
-Both scripts are short; read [install.sh](install.sh) and [install.ps1](install.ps1) first if you like.
+The scripts verify the release's SHA-256 checksum and need no admin rights. Builds are not signed with paid certificates, so a browser download needs **Open Anyway** (macOS) or **More info → Run anyway** (Windows) the first time. On macOS, answer the "Thrum Safe Storage" keychain prompt with **Always Allow**; it can return after updates.
 
-### Manual download
+Update from **Check for Updates…**, `brew upgrade --cask thangldw/thrum/thrum`, or by re-running the installer.
 
-Every [release](https://github.com/thangldw/thrum/releases/latest) has:
+**Uninstall:** quit Thrum, then remove the app and its data folder (`~/Library/Application Support/Thrum`, `%APPDATA%\Thrum` or `~/.config/Thrum`).
 
-| System | File |
-|---|---|
-| macOS | `Thrum-<version>-mac-arm64` (Apple Silicon) or `-mac-x64` (Intel), as `.dmg` or `.zip` |
-| Windows | `Thrum-<version>-win-x64` or `-win-arm64`, as `.zip` (unzip and run `Thrum.exe`) or `-setup.exe` |
-| Linux | `Thrum-<version>-linux-amd64.deb` or `Thrum-<version>-linux-x86_64.AppImage` |
+## Limitations
 
-Builds are not signed with paid Apple or Microsoft certificates, so files downloaded with a browser are flagged:
-
-- **macOS:** open the app once, then **System Settings → Privacy & Security → Open Anyway**.
-- **Windows:** in SmartScreen click **More info → Run anyway**; for the zip, right-click → Properties → **Unblock** before extracting.
-
-Each release also has `SHA256SUMS.txt` and a GitHub build attestation for every file; [PRIVACY.md](PRIVACY.md#1-the-download-is-built-from-this-source-code) shows how to check them.
-
-### First launch
-
-Sign in to Facebook in the window. If you use end-to-end encrypted chats, Messenger may ask for your PIN to restore your history, as in a browser. On macOS, answer the Keychain prompt for "Thrum Safe Storage" (the key that encrypts your session cookie) with **Always Allow**.
-
-For calls, macOS asks for microphone and camera access the first time. Screen sharing also needs **System Settings → Privacy & Security → Screen & System Audio Recording** turned on for Thrum; restart Thrum afterwards.
-
-### Updating
-
-Use **Check for Updates…** (in the *Thrum* menu on macOS, the *File* menu elsewhere), or turn on *Settings → Check for updates automatically* to be told about new versions. **Update now** downloads the release for your system from GitHub, checks its checksum and installs it when Thrum restarts, keeping your logins and settings. Nothing is downloaded or installed until you click it.
-
-Homebrew installs update with `brew upgrade --cask thangldw/thrum/thrum`, and `.deb` installs with a newer `.deb`. Re-running the install command also works.
-
-On macOS, an update can bring back the Keychain prompt for "Thrum Safe Storage" (choose **Always Allow**) and the microphone/camera prompts, because each build has a new ad-hoc signature.
-
-### Uninstall
-
-Quit Thrum, then delete:
-
-- **macOS:** `~/Applications/Thrum.app` and `~/Library/Application Support/Thrum` (Homebrew: `brew uninstall --zap --cask thangldw/thrum/thrum`).
-- **Windows:** `%LOCALAPPDATA%\Programs\Thrum`, `%APPDATA%\Thrum` and the Start menu shortcut, or use *Apps & features* if you installed with `setup.exe`.
-- **Linux:** `sudo apt remove thrum` and `~/.config/Thrum`.
-
-## Known limitations
-
-- **A Facebook account is required.** Meta offers Messenger on the desktop only through facebook.com (messenger.com closed in April 2026), so Thrum cannot be used with a Messenger-only account, or with a deactivated Facebook account without reactivating it.
-- **The unread count is Facebook's.** Thrum reads the number Facebook puts in the page title, which can include Facebook notifications as well as unread chats.
-- **Notifications do not name the account** when you have several, because Thrum does not read Facebook's pages. The tray and *Accounts* menu show unread counts per account.
-- On Windows and Linux, clicking a notification may not bring a hidden window to the front; use the tray icon or the global shortcut.
-- Spellcheck is macOS-only: on Windows and Linux, Electron would download dictionaries from Google.
-- Builds are not signed with paid Apple or Microsoft certificates, so macOS asks again for the Keychain and microphone/camera after an update, and downloads from a browser need the steps under *Manual download*.
-- Thrum refuses to start with `--proxy-server` and similar command-line switches. To use a proxy, set it in your system's network settings, which Thrum follows.
-- The app lock is a privacy screen, not encryption: someone who can use your computer account can get past it (see [PRIVACY.md](PRIVACY.md#about-the-app-lock)).
-- If Meta changes its web client, hiding the top bar or a navigation rule may need an update.
+- A Facebook account is required; Messenger-only accounts can't sign in on the web.
+- The unread count is the number in Facebook's page title and can include Facebook notifications.
+- Notifications don't name the account; the tray shows counts per account.
+- Spellcheck is macOS only.
+- Thrum refuses debugging and proxy command-line switches; use the system proxy settings.
+- The app lock is a privacy screen, not encryption.
 
 ## Development
 
-Thrum is an Electron 45 app (plain JavaScript, no framework) packaged with electron-builder. It needs Node.js 22 or newer.
+Electron 45, plain JavaScript, packaged with electron-builder.
 
 ```bash
 npm install
 npm start          # run from source
-npm test           # Node's built-in test runner over test/
-npm run app:mac    # macOS: just the .app in dist/
-npm run dist:mac   # or dist:win / dist:linux: installers in dist/
+npm test           # node --test over test/
+npm run dist:mac   # or dist:win, dist:linux; build each on its own OS
 ```
 
-Build each platform on that platform. The code layout, what each test file enforces and the release process are in [CONTRIBUTING.md](CONTRIBUTING.md). Changes per version are in [CHANGELOG.md](CHANGELOG.md) (current release: v0.6.2). Report security issues privately as described in [SECURITY.md](SECURITY.md).
+Code layout and the release process are in [CONTRIBUTING.md](CONTRIBUTING.md); changes are in [CHANGELOG.md](CHANGELOG.md) (latest release v0.6.2). Report security issues as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
