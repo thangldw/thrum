@@ -8,6 +8,7 @@
 const { BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
 const { registerAppPage } = require('./app-pages');
+const { canvasColor } = require('./theme');
 
 const ACTIONS = new Set(['getState', 'addAccount', 'renameAccount', 'removeAccount', 'setFocus']);
 
@@ -43,7 +44,7 @@ class SettingsWindow {
       minWidth: 420,
       minHeight: 400,
       title: 'Thrum Settings',
-      backgroundColor: '#111214',
+      backgroundColor: canvasColor(),
       autoHideMenuBar: true,
       parent: process.platform === 'darwin' ? undefined : parent,
       webPreferences: {

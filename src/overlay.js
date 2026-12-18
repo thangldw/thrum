@@ -12,6 +12,7 @@
 const { WebContentsView, ipcMain } = require('electron');
 const path = require('path');
 const { registerAppPage, isAppPage } = require('./app-pages');
+const { canvasColor } = require('./theme');
 
 // Highest priority first: a locked app never reveals anything else.
 const LAYERS = ['lock', 'setup', 'crashed', 'offline'];
@@ -55,7 +56,7 @@ class Overlay {
       },
     });
     // Opaque from the first frame, before the page has loaded.
-    this.view.setBackgroundColor('#111214');
+    this.view.setBackgroundColor(canvasColor());
     const wc = this.view.webContents;
     registerAppPage(wc);
     // The overlay never navigates or opens windows.

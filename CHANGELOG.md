@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Look: the lock screen and Settings use a sage green palette shared with thangldw.github.io, with cards, softer corners and a light theme that follows the system (the dark theme is now sage too). The app icon is unchanged.
 - Settings: *Export settings…* and *Import settings…* save and load your preferences and focus schedule as a JSON file. Logins, cookies, account names, the app-lock password and last conversations are never exported; imported files are validated and anything else is skipped.
 
 ## 0.6.2

@@ -10,6 +10,7 @@ const { classify, isFacebookUrl, isCallUrl, downloadTarget, HOME_URL } = require
 const { handleDisplayMediaRequest } = require('./screen-share');
 const { Settings, isChatPath, cleanName, exportSettings, parseExport, LOCK_MINUTES, MAX_ACCOUNTS } = require('./settings');
 const { AccountView, partitionFor } = require('./account-view');
+const { canvasColor } = require('./theme');
 const { isAppPage } = require('./app-pages');
 const { AppTray } = require('./tray');
 const { Overlay } = require('./overlay');
@@ -1026,7 +1027,7 @@ function createWindow({ show }) {
     minHeight: 400,
     show,
     title: 'Thrum',
-    backgroundColor: '#111214',
+    backgroundColor: canvasColor(),
     autoHideMenuBar: true,
   });
   mainWindow.on('resize', () => { layout(); saveBounds(); });
