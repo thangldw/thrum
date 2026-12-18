@@ -4,7 +4,7 @@
 // canvas in src/ui/overlay.css so there is no flash in either system theme.
 const { nativeTheme } = require('electron');
 
-const CANVAS = { light: '#FAF8F5', dark: '#141720' };
+const CANVAS = { light: '#FAF8F5', dark: '#12141C' };
 
 module.exports = {
   CANVAS,
