@@ -6,7 +6,7 @@
 //   node scripts/packaging.js cask   <version> <SHA256SUMS.txt>            -> rewrites Casks/thrum.rb
 //   node scripts/packaging.js winget <version> <SHA256SUMS.txt> <out-dir>  -> writes winget manifests
 //
-// Run by the release workflow; can also be run by hand.
+// Run by hand at release time.
 
 const fs = require('fs');
 const path = require('path');

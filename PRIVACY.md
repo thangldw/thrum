@@ -49,13 +49,13 @@ The app is a handful of short files in [`src/`](src/) with no runtime dependenci
 
 ### 1. The download is built from this source code
 
-Every release file is built by GitHub Actions from a tagged commit and comes with a signed [build provenance attestation](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations). With the [GitHub CLI](https://cli.github.com/):
+Release files up to v0.6.2 were built by GitHub Actions from a tagged commit and come with a signed [build provenance attestation](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations). Later releases are built locally and have no attestation; check them against `SHA256SUMS.txt` only. With the [GitHub CLI](https://cli.github.com/):
 
 ```bash
 gh attestation verify Thrum-0.4.1-mac-arm64.zip --repo thangldw/thrum
 ```
 
-A successful check proves the file was produced by this repository's release workflow and has not been modified since. The install scripts and the in-app updater also check every download against the release's `SHA256SUMS.txt`. Both checks trust GitHub and this repository: releases are not signed with a separate key, so they could not detect a release published by someone who had taken over the maintainer's GitHub account.
+For those releases, a successful check proves the file was produced by this repository's former release workflow and has not been modified since. The install scripts and the in-app updater also check every download against the release's `SHA256SUMS.txt`. Both checks trust GitHub and this repository: releases are not signed with a separate key, so they could not detect a release published by someone who had taken over the maintainer's GitHub account.
 
 ### 2. No password or autofill store exists
 

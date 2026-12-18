@@ -157,9 +157,7 @@ test('popups: shown only after their opener is checked, hidden while locked', ()
   assert.match(main, /win\.on\('show', \(\) => \{ if \(lock && lock\.locked\)/);
 });
 
-test('release builds do not fetch packages from npm on the fly', () => {
-  const wf = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'release.yml'), 'utf8');
-  assert.doesNotMatch(wf, /npx (--yes|-y)\b/);
+test('release builds pin their packaging tools', () => {
   assert.strictEqual(pkg.devDependencies['@electron/fuses'], '1.8.0');
 });
 

@@ -3,7 +3,7 @@
 #   brew install --cask thangldw/thrum/thrum
 # (Homebrew 6+ only loads casks from third-party taps that you trust; installing
 # by the fully qualified name trusts this cask.)
-# version and sha256 are updated by the release workflow (scripts/packaging.js).
+# version and sha256 are updated at release time with scripts/packaging.js.
 cask "thrum" do
   arch arm: "arm64", intel: "x64"
 
