@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const { classify, isFacebookUrl, isCallUrl, downloadTarget, HOME_URL } = require('./routes');
 const { handleDisplayMediaRequest } = require('./screen-share');
-const { Settings, isChatPath, cleanName, LOCK_MINUTES, MAX_ACCOUNTS } = require('./settings');
+const { Settings, isChatPath, cleanName, exportSettings, parseExport, LOCK_MINUTES, MAX_ACCOUNTS } = require('./settings');
 const { AccountView, partitionFor } = require('./account-view');
 const { isAppPage } = require('./app-pages');
 const { AppTray } = require('./tray');
@@ -582,6 +582,72 @@ function setFocusSchedule({ enabled, rules } = {}) {
   return { ok: true };
 }
 
+// Export / import of the portable settings (see PORTABLE in settings.js).
+// No logins, cookies, passwords or conversations are ever written.
+async function exportSettingsFile() {
+  const options = {
+    title: 'Export Thrum settings',
+    defaultPath: path.join(app.getPath('documents'), 'thrum-settings.json'),
+    filters: [{ name: 'Thrum settings', extensions: ['json'] }],
+  };
+  const parent = confirmParent();
+  const { canceled, filePath } = parent ? await dialog.showSaveDialog(parent, options) : await dialog.showSaveDialog(options);
+  if (canceled || !filePath) return;
+  const data = exportSettings(settings.values);
+  try {
+    fs.writeFileSync(filePath, `${JSON.stringify(data, null, 2)}\n`, { mode: 0o600 });
+  } catch (err) {
+    dialog.showMessageBox({ type: 'warning', message: 'Could not export settings', detail: String(err.message || err) });
+  }
+}
+
+async function importSettingsFile() {
+  if (lock.locked) return;
+  const options = {
+    title: 'Import Thrum settings',
+    properties: ['openFile'],
+    filters: [{ name: 'Thrum settings', extensions: ['json'] }],
+  };
+  const parent = confirmParent();
+  const { canceled, filePaths } = parent ? await dialog.showOpenDialog(parent, options) : await dialog.showOpenDialog(options);
+  if (canceled || !filePaths || !filePaths[0]) return;
+  let parsed;
+  try {
+    const st = fs.statSync(filePaths[0]);
+    if (st.size > 64 * 1024) throw new Error('The file is too large to be a Thrum settings export.');
+    parsed = parseExport(fs.readFileSync(filePaths[0], 'utf8'));
+  } catch (err) {
+    dialog.showMessageBox({ type: 'warning', message: 'Could not import settings', detail: String(err.message || err) });
+    return;
+  }
+  const { values, skipped } = parsed;
+  const keys = Object.keys(values);
+  if (keys.length === 0) {
+    dialog.showMessageBox({ type: 'warning', message: 'Nothing to import', detail: 'The file has no settings this version of Thrum can use.' });
+    return;
+  }
+  const ok = await confirm(
+    'Import settings?',
+    'Your current settings for notifications, focus schedule, app lock timing and window behaviour will be replaced. Accounts, logins and the app-lock password are not changed.',
+    'Import',
+  );
+  if (!ok) return;
+  const before = Object.fromEntries(keys.map((k) => [k, settings.get(k)]));
+  for (const key of keys) if (key !== 'openAtLogin') settings.set(key, values[key]);
+  if (process.platform !== 'linux' && 'openAtLogin' in values && values.openAtLogin !== before.openAtLogin) setOpenAtLogin(values.openAtLogin);
+  if ('globalShortcut' in values) applyGlobalShortcut();
+  if ('restoreLastChat' in values && !values.restoreLastChat) settings.set('lastChats', {});
+  if ('focusEnabled' in values || 'focusRules' in values) settings.set('focusOverrideUntil', 0);
+  if (values.checkForUpdates && !before.checkForUpdates) updater.autoCheck();
+  applyCssAll();
+  dnd.changed(true);
+  rebuildMenus();
+  if (settingsWin) settingsWin.push();
+  if (skipped.length > 0) {
+    dialog.showMessageBox({ type: 'info', message: 'Settings imported', detail: `Some entries were skipped: ${skipped.slice(0, 10).join(', ')}.` });
+  }
+}
+
 function openSettings(section) {
   if (lock.locked) return;
   settingsWin.open(mainWindow, section);
@@ -885,6 +951,9 @@ function buildAppMenu() {
         settingToggle('Check for updates automatically', 'checkForUpdates', (on) => { settings.set('checkForUpdates', on); if (on) updater.autoCheck(); rebuildMenus(); }),
         { type: 'separator' },
         { label: 'More settings…', enabled: !locked, click: () => openSettings() },
+        { type: 'separator' },
+        { label: 'Export settings…', enabled: !locked, click: () => exportSettingsFile() },
+        { label: 'Import settings…', enabled: !locked, click: () => importSettingsFile() },
       ],
     },
     { role: 'windowMenu' },

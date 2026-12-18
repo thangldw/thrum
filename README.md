@@ -37,6 +37,7 @@ Thrum runs Facebook's own web client (`facebook.com/messages`) in a dedicated wi
 - Reconnects after network drops and reloads after a crash or hang.
 
 Settings live in the **Settings** menu; accounts and the focus schedule are edited in the settings window (`Cmd/Ctrl + ,`).
+*Settings → Export settings…* saves your preferences and focus schedule to a JSON file, and *Import settings…* loads them on another computer or after a reinstall. The file never holds logins, cookies, account names, the app-lock password or conversations.
 
 ## Privacy in one paragraph
 

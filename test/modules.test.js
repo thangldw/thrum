@@ -7,7 +7,7 @@ const os = require('os');
 const path = require('path');
 const Module = require('module');
 
-const { sanitize, isChatPath, Settings } = require('../src/settings');
+const { sanitize, isChatPath, Settings, exportSettings, parseExport, PORTABLE } = require('../src/settings');
 const { hashPassword, verifyPassword, Throttle } = require('../src/password');
 
 // updater.js and dnd.js import electron only for runtime objects; stub it.
@@ -73,6 +73,47 @@ test('settings: persist, reload, migrate v0.1 files', () => {
   assert.throws(() => b.set('nope', 1));
   assert.throws(() => b.set('lockAfterMinutes', 7));
   if (process.platform !== 'win32') assert.strictEqual(fs.statSync(path.join(dir, 'settings.json')).mode & 0o777, 0o600);
+});
+
+test('settings: export holds only portable settings, never secrets or account data', () => {
+  const values = sanitize({
+    lockEnabled: true, lockSalt: 'a'.repeat(32), lockHash: 'b'.repeat(128),
+    accounts: [{ id: 'default', name: 'Me' }], lastChats: { default: '/messages/t/1' },
+    bounds: { width: 900, height: 700 }, privacyScreen: true, lockAfterMinutes: 15,
+  });
+  const out = exportSettings(values);
+  assert.strictEqual(out.kind, 'thrum-settings');
+  assert.deepStrictEqual(Object.keys(out.settings), PORTABLE);
+  const text = JSON.stringify(out);
+  for (const banned of ['lockHash', 'lockSalt', 'lockEnabled', 'accounts', 'lastChats', 'bounds', 'ephemeral', 'Me', 'a'.repeat(32)]) {
+    assert.ok(!text.includes(banned), `export must not contain ${banned}`);
+  }
+  assert.strictEqual(out.settings.privacyScreen, true);
+  assert.strictEqual(out.settings.lockAfterMinutes, 15);
+});
+
+test('settings: import round-trips and drops non-portable or invalid entries', () => {
+  const values = sanitize({ hideTopBar: false, focusEnabled: true, lockAfterMinutes: 60 });
+  const { values: back, skipped } = parseExport(JSON.stringify(exportSettings(values)));
+  assert.deepStrictEqual(skipped, []);
+  assert.strictEqual(back.hideTopBar, false);
+  assert.strictEqual(back.lockAfterMinutes, 60);
+  assert.deepStrictEqual(back.focusRules, values.focusRules);
+
+  const crafted = {
+    kind: 'thrum-settings', version: 1,
+    settings: { hideTopBar: 'yes', lockAfterMinutes: 7, lockHash: 'c'.repeat(128), accounts: [{ id: 'x', name: 'X' }], ephemeral: true, privacyScreen: true },
+  };
+  const r = parseExport(JSON.stringify(crafted));
+  assert.deepStrictEqual(r.values, { privacyScreen: true });
+  assert.deepStrictEqual(r.skipped.sort(), ['accounts', 'ephemeral', 'hideTopBar', 'lockAfterMinutes', 'lockHash']);
+});
+
+test('settings: import rejects files that are not a Thrum export', () => {
+  assert.throws(() => parseExport('not json'), /not valid JSON/);
+  assert.throws(() => parseExport('{"hideTopBar":true}'), /not a Thrum settings export/);
+  assert.throws(() => parseExport('{"kind":"thrum-settings","version":1,"settings":[]}'), /not a Thrum settings export/);
+  assert.throws(() => parseExport('{"kind":"thrum-settings","version":2,"settings":{}}'), /newer version/);
 });
 
 // ---- password

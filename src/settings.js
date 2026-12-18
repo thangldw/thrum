@@ -107,6 +107,45 @@ function sanitize(raw) {
   return out;
 }
 
+// Settings that make sense on another computer or after a reinstall. Left out
+// on purpose: anything secret or tied to this install (app-lock password,
+// accounts and their logins, last conversations, window position, pauses)
+// and private mode, which deletes data when it changes.
+const PORTABLE = [
+  'hideTopBar', 'runInBackground', 'openAtLogin', 'globalShortcut', 'privacyScreen',
+  'restoreLastChat', 'checkForUpdates', 'focusEnabled', 'focusRules', 'lockAfterMinutes',
+];
+const EXPORT_KIND = 'thrum-settings';
+const EXPORT_VERSION = 1;
+
+function exportSettings(values) {
+  const out = {};
+  for (const key of PORTABLE) out[key] = clone(values[key]);
+  return { kind: EXPORT_KIND, version: EXPORT_VERSION, settings: out };
+}
+
+// Reads an exported file. Returns { values, skipped }: values holds only the
+// portable keys that pass validation; skipped names the keys that were left
+// out (unknown, not portable, or invalid). Throws if it is not a Thrum export.
+function parseExport(text) {
+  let data;
+  try { data = JSON.parse(text); } catch { throw new Error('The file is not valid JSON.'); }
+  if (!data || typeof data !== 'object' || data.kind !== EXPORT_KIND || !data.settings || typeof data.settings !== 'object' || Array.isArray(data.settings)) {
+    throw new Error('The file is not a Thrum settings export.');
+  }
+  if (!Number.isInteger(data.version) || data.version > EXPORT_VERSION) {
+    throw new Error('The file was made by a newer version of Thrum.');
+  }
+  const values = {};
+  const skipped = [];
+  for (const [key, v] of Object.entries(data.settings)) {
+    const ok = PORTABLE.includes(key) ? SCHEMA[key].parse(v) : undefined;
+    if (ok === undefined) skipped.push(key);
+    else values[key] = ok;
+  }
+  return { values, skipped };
+}
+
 class Settings {
   constructor(dir) {
     this.file = path.join(dir, 'settings.json');
@@ -139,4 +178,4 @@ class Settings {
   }
 }
 
-module.exports = { Settings, sanitize, isChatPath, cleanName, LOCK_MINUTES, MAX_ACCOUNTS, ACCOUNT_ID, SCHEMA };
+module.exports = { Settings, sanitize, exportSettings, parseExport, PORTABLE, isChatPath, cleanName, LOCK_MINUTES, MAX_ACCOUNTS, ACCOUNT_ID, SCHEMA };
