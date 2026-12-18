@@ -1,13 +1,41 @@
+/* Palette shared with thangldw.github.io: brand blue #3F57D1 on a warm cream canvas.
+   Light and dark follow the system; every text pair meets WCAG AA. */
 :root {
-  --bg: #111214;
-  --card: #1A1C20;
-  --line: #2A2D33;
-  --text: #F2F3F5;
-  --muted: #A1A6AF;
-  --accent: #FFB020;
-  --accent-text: #1A1200;
-  --error: #FF6B6B;
-  color-scheme: dark;
+  --bg: #FAF8F5;
+  --card: #FFFFFF;
+  --inset: #FAF8F5;
+  --line: #E4E0D8;
+  --text: #1D2233;
+  --muted: #4B5162;
+  --accent: #3F57D1;
+  --accent-text: #FFFFFF;
+  --accent-soft: #EEF0FC;
+  --error: #B04A4A;
+  --badge: #B04A4A;
+  --focus: rgb(63 87 209 / 0.25);
+  --focus-ring: rgb(63 87 209 / 0.5);
+  --shadow: 0 1px 2px rgb(29 34 51 / 0.04);
+  --radius-card: 20px;
+  --radius-control: 12px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12141C;
+    --card: #1A1D28;
+    --inset: #171A23;
+    --line: #2C3142;
+    --text: #E6E8F0;
+    --muted: #B3B8C8;
+    --accent: #9AA8F2;
+    --accent-text: #10153A;
+    --accent-soft: #232A4A;
+    --error: #F0A8A8;
+    --focus: rgb(154 168 242 / 0.3);
+    --focus-ring: rgb(154 168 242 / 0.6);
+    --shadow: none;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -30,7 +58,12 @@ body {
 
 .card {
   width: 100%;
-  max-width: 360px;
+  max-width: 400px;
+  padding: 32px 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--shadow);
   text-align: center;
 }
 
@@ -46,8 +79,8 @@ body {
 }
 
 h1 {
-  font-size: 20px;
-  font-weight: 600;
+  font-size: 22px;
+  font-weight: 700;
   margin: 0 0 8px;
   letter-spacing: -0.01em;
 }
@@ -61,27 +94,27 @@ input {
   height: 44px;
   padding: 0 14px;
   border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--card);
+  border-radius: var(--radius-control);
+  background: var(--inset);
   color: var(--text);
   font: inherit;
   -webkit-user-select: text;
   user-select: text;
 }
 
-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 176, 32, 0.25); }
+input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
 
 button {
   height: 44px;
   padding: 0 18px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   border: 1px solid transparent;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 
-button:focus-visible { outline: 3px solid rgba(255, 176, 32, 0.5); outline-offset: 2px; }
+button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 button:disabled { opacity: 0.55; cursor: default; }
 
 .primary { background: var(--accent); color: var(--accent-text); width: 100%; }

@@ -7,6 +7,7 @@
 
 const { WebContentsView } = require('electron');
 const { Recovery } = require('./recovery');
+const { canvasColor } = require('./theme');
 
 // The default account keeps the v0.1 partition so existing logins survive.
 function partitionFor(id, ephemeral) {
@@ -35,7 +36,7 @@ class AccountView {
         spellcheck: true,
       },
     });
-    this.view.setBackgroundColor('#111214');
+    this.view.setBackgroundColor(canvasColor());
     this.wc = this.view.webContents;
 
     // Unread count: Facebook sets the title to "(3) Messenger" / "(3) Facebook".
