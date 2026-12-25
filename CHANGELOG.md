@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.7.0
 
 - Look: the lock screen and Settings use the brand blue (#3F57D1) and warm cream palette shared with thangldw.github.io, with cards, softer corners and a light theme that follows the system (the dark theme gets matching blue-tinted colors).
 - New logo: a cream chat bubble with a pulse line on brand blue, in the app icon, tray icons and lock screen.
 - Settings: *Export settings…* and *Import settings…* save and load your preferences and focus schedule as a JSON file. Logins, cookies, account names, the app-lock password and last conversations are never exported; imported files are validated and anything else is skipped.
+- Electron 45.8.2 (from 45.4.1 in 0.6.2), with the Chromium fixes released since.
 
 ## 0.6.2
 

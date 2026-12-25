@@ -12,7 +12,7 @@ npm run app:mac    # macOS: just the .app in dist/, fastest for local use
 npm run dist:mac   # or dist:win / dist:linux: installers in dist/ (Windows: add --x64 or --arm64)
 ```
 
-Build each platform on that platform: macOS cannot be cross-built, and the Windows installer needs Wine elsewhere.
+macOS builds need a Mac. A Mac can also build the Windows and Linux files (on Apple Silicon, install Rosetta first: `softwareupdate --install-rosetta`), but start each build once on its own system before releasing it.
 
 ## Tests
 
@@ -69,10 +69,10 @@ git push --follow-tags
 
 There is no release workflow (removed on 2026-12-18), so releases are built and published by hand:
 
-1. build each platform on a machine for that platform with `npm run dist:mac`, `npm run dist:win` or `npm run dist:linux` (output in `dist/`), and launch the built app once to catch startup failures;
+1. build each platform with `npm run dist:mac`, `npm run dist:win` or `npm run dist:linux` (output in `dist/`), and launch the built app once to catch startup failures;
 2. write `SHA256SUMS.txt` for the files (`shasum -a 256 Thrum-* > SHA256SUMS.txt`);
 3. publish with `gh release create vX.Y.Z dist/Thrum-* SHA256SUMS.txt --notes-file <notes>`;
-4. update `Casks/thrum.rb` on `main` with `node scripts/packaging.js cask vX.Y.Z SHA256SUMS.txt` and write winget manifests with `node scripts/packaging.js winget vX.Y.Z SHA256SUMS.txt <out-dir>`;
+4. update `Casks/thrum.rb` on `main` with `node scripts/packaging.js cask X.Y.Z SHA256SUMS.txt` and write winget manifests with `node scripts/packaging.js winget X.Y.Z SHA256SUMS.txt <out-dir>`;
 5. install the published release with install.sh or Homebrew to confirm it works.
 
 The tag must match `version` in `package.json`. Use packages pinned in `package-lock.json` (`npx --no-install`) and downloads pinned by version and SHA-256.
