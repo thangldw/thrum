@@ -8,7 +8,3 @@ updates:
     groups:
       build-tooling:
         patterns: ["electron-builder", "@electron/*"]
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: weekly

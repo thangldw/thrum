@@ -71,9 +71,12 @@ body {
   width: 64px;
   height: 59px;
   margin-bottom: 20px;
+}
+.logo .bubble { fill: var(--accent); }
+.logo .pulse {
   fill: none;
-  stroke: var(--accent);
-  stroke-width: 64;
+  stroke: var(--card);
+  stroke-width: 60;
   stroke-linecap: round;
   stroke-linejoin: round;
 }

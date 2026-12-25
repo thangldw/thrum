@@ -16,9 +16,9 @@ Build each platform on that platform: macOS cannot be cross-built, and the Windo
 
 ## Tests
 
-`npm test` runs everything in `test/` with Node's built-in test runner; CI runs it on Linux, macOS and Windows.
+`npm test` runs everything in `test/` with Node's built-in test runner. There is no CI, so run it before every push.
 
-The tests never start Electron, but `require('electron')` downloads the Electron binary the first time it is needed, once per test file that loads it. Run `node node_modules/electron/install.js` once after `npm install` (or `npm start` once), or set `ELECTRON_OVERRIDE_DIST_PATH` to any folder as CI does, so parallel test files do not race to download it.
+The tests never start Electron, but `require('electron')` downloads the Electron binary the first time it is needed, once per test file that loads it. Run `node node_modules/electron/install.js` once after `npm install` (or `npm start` once), or set `ELECTRON_OVERRIDE_DIST_PATH` to any folder, so parallel test files do not race to download it.
 
 - `routes.test.js`: which URLs stay in the app, bounce to the inbox, download or open in the browser, and which are call pages.
 - `modules.test.js`: settings validation and migration, app-lock password hashing and throttling, Do Not Disturb, focus schedule, update version checks.
