@@ -47,15 +47,15 @@ The app is a handful of short files in [`src/`](src/) with no runtime dependenci
 
 ## Verify it yourself
 
-### 1. The download is built from this source code
+### 1. The download is the published file
 
-Release files up to v0.6.2 were built by GitHub Actions from a tagged commit and come with a signed [build provenance attestation](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations). Later releases are built locally and have no attestation; check them against `SHA256SUMS.txt` only. With the [GitHub CLI](https://cli.github.com/):
+Every release lists the SHA-256 checksum of each file in `SHA256SUMS.txt`. The install scripts and the in-app updater check it for you. To check a file you downloaded yourself, compare it with that list:
 
 ```bash
-gh attestation verify Thrum-0.4.1-mac-arm64.zip --repo thangldw/thrum
+shasum -a 256 Thrum-0.7.0-mac-arm64.zip
 ```
 
-For those releases, a successful check proves the file was produced by this repository's former release workflow and has not been modified since. The install scripts and the in-app updater also check every download against the release's `SHA256SUMS.txt`. Both checks trust GitHub and this repository: releases are not signed with a separate key, so they could not detect a release published by someone who had taken over the maintainer's GitHub account.
+This shows that the file is the one published on GitHub, not that it was built from this source code: releases are built on the maintainer's computer and are not signed with a separate key. If you want certainty, build the app yourself as described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### 2. No password or autofill store exists
 
@@ -115,7 +115,7 @@ For the same reason the lock does not stop someone who can run programs or edit 
 
 - **Facebook itself.** Your messages and account are processed by Meta exactly as when you use facebook.com.
 - **Someone with access to your user account on the computer.** Like any browser, a signed-in session on your computer can be used by anyone who can use your login. Cookie encryption protects the cookie file if it is copied off the machine or read by another user, not against malware running as you.
-- **A compromised release.** If the maintainer's GitHub account were taken over, a malicious release would pass the checksum and attestation checks above. This is the same trust you place in any project that ships its releases from GitHub.
+- **A compromised release.** If the maintainer's GitHub account were taken over, a malicious release would pass the checksum check above. This is the same trust you place in any project that ships its releases from GitHub.
 - **Facebook's cached data.** Facebook's web page may cache recent messages in its local storage. That data is not encrypted by the app; use full-disk encryption (FileVault, BitLocker), which you should have on anyway.
 
 ## macOS prompts after an update
