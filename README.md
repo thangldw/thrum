@@ -26,7 +26,7 @@ Thrum opens Facebook's own web client (`facebook.com/messages`) in a dedicated, 
 - **App lock.** Password or Touch ID, after inactivity or right away with `Cmd/Ctrl + Shift + L`.
 - **Private when needed.** Blur the window when you switch away, or use private mode, which saves nothing to disk.
 - **Runs in the background.** Lives in the tray and can open at login. Show or hide it from anywhere with `⌃⌥M` on macOS or `Ctrl+Alt+Shift+M` elsewhere.
-- **Portable settings** (next release). Export and import as JSON, without logins, cookies or the lock password.
+- **Portable settings**. Export and import as JSON, without logins, cookies or the lock password.
 
 ## Install
 
